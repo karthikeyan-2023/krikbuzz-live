@@ -2,9 +2,24 @@
 
 India vs Australia in a looping T20 simulator. Node 22.16+, SQLite, native browser WebSockets and ws. No build step.
 
-## Run
+## Run the full app in Chrome
 
-Double-click **Start Krikbuzz.cmd** on Windows or run `npm ci`, then `npm start`. Open http://127.0.0.1:3000. Run `npm test` for isolated unit, HTTP and WebSocket tests. The Node SQLite experimental warning is expected on Node 22.
+Use Node.js 22.16 or later with npm. No separate database server or API key is required for the local demo.
+
+**Windows with dependencies already present** — Double-click **Start Krikbuzz.cmd** and keep its window open. If your default browser is different, open [the match centre](http://127.0.0.1:3000) in Chrome.
+
+**From a fresh checkout** — Once the source is published, run these commands in a terminal. If you already have the source folder, open a terminal there and skip the first two commands.
+
+```sh
+git clone https://github.com/karthikeyan-2023/krikbuzz-live.git
+cd krikbuzz-live
+npm ci
+npm start
+```
+
+Wait for `Ready 3000`, then open [http://127.0.0.1:3000](http://127.0.0.1:3000) in Chrome. The LIVE indicator should appear and the feed should update every 2.5 seconds. Check [server health](http://127.0.0.1:3000/api/health) if it does not connect. Opening index.html directly bypasses the server.
+
+Press Ctrl+C to stop the server. Use `npm start` to restart it. Run `npm test` for isolated scoring, persistence, HTTP and WebSocket tests. The Node SQLite experimental warning is expected on Node 22.
 
 Sign in → Create account. Predict the next over while the current one is being bowled. Sign in on a second device to compare the leaderboard and chat. Wicket alerts use browser Web Push after sign-in. Allow notifications and use a browser with PushManager support. After one online visit the service worker caches the shell and local storage retains the last 400 deliveries. Use HTTPS outside localhost.
 
