@@ -17,6 +17,11 @@ export function next(s) {
     over: s.over + Number(s.closed),
   };
 }
+// Delivery progression and the next unopened betting-free prediction window differ.
+export function predictionWindow(s) {
+  if (!s || s.end || s.over === 20) return next(s && { ...s, end: true });
+  return { round: s.round, innings: s.innings, over: s.over + 1 };
+}
 export function deliver(s, outcome) {
   const { round, innings, over } = next(s);
   const prev = s && !s.end ? s : null;

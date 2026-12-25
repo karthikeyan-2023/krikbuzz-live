@@ -155,9 +155,10 @@ function render() {
     "<span> · " +
     b.overRuns +
     " runs</span></div>";
-  const over = b.end ? 1 : b.over + Number(b.closed),
-    innings = b.end ? 3 - b.innings : b.innings,
-    round = b.round + Number(b.end && b.innings === 2);
+  const changeInnings = b.end || b.over === 20,
+    over = changeInnings ? 1 : b.over + 1,
+    innings = changeInnings ? 3 - b.innings : b.innings,
+    round = b.round + Number(changeInnings && b.innings === 2);
   const key = [auth?.user.id, round, innings, over].join("-"),
     pick = sessionStorage[key];
   $("#predict").innerHTML =

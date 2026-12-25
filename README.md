@@ -2,26 +2,40 @@
 
 India vs Australia in a looping T20 simulator. Node 22.16+, SQLite, native browser WebSockets and ws. No build step.
 
-## Run the full app in Chrome
+## 1. Prerequisites
 
-Use Node.js 22.16 or later with npm. No separate database server or API key is required for the local demo.
+Use Git, Node.js 22.16 or later, npm, a writable project directory and a browser with WebSocket support. Check with `git --version`, `node -v` and `npm -v`. Tested with Node 22.16.0 and npm 10.9.2 on Windows. SQLite is built into Node.
 
-**Windows with dependencies already present** — Double-click **Start Krikbuzz.cmd** and keep its window open. If your default browser is different, open [the match centre](http://127.0.0.1:3000) in Chrome.
+## 2. Clone and prepare dependencies
 
-**From a fresh checkout** — Once the source is published, run these commands in a terminal. If you already have the source folder, open a terminal there and skip the first two commands.
+Skip the first two commands if already in the project root. A fresh install requires registry access or a populated npm cache. Skip npm ci when reusing verified matching dependencies because it replaces node_modules.
 
 ```sh
 git clone https://github.com/karthikeyan-2023/krikbuzz-live.git
 cd krikbuzz-live
 npm ci
-npm start
 ```
+
+## 3. Configure and start
+
+For the local demo, leave OPENAI_API_KEY, REDIS_URL and REPLICA unset. Optional settings are described below. Set them in the shell before startup. The app does not load .env files automatically.
+
+Run `npm start` from the project root. On Windows you can instead double-click **Start Krikbuzz.cmd** after dependency setup. The launcher uses port 3000. Keep the terminal open.
 
 Wait for `Ready 3000`, then open [http://127.0.0.1:3000](http://127.0.0.1:3000) in Chrome. The LIVE indicator should appear and the feed should update every 2.5 seconds. Check [server health](http://127.0.0.1:3000/api/health) if it does not connect. Opening index.html directly bypasses the server.
 
 Press Ctrl+C to stop the server. Use `npm start` to restart it. Run `npm test` for isolated scoring, persistence, HTTP and WebSocket tests. The Node SQLite experimental warning is expected on Node 22.
 
-Sign in → Create account. Predict the next over while the current one is being bowled. Sign in on a second device to compare the leaderboard and chat. Wicket alerts use browser Web Push after sign-in. Allow notifications and use a browser with PushManager support. After one online visit the service worker caches the shell and local storage retains the last 400 deliveries. Use HTTPS outside localhost.
+Sign in → Create account. Predict the next over while the current one is being bowled. Sign in using a second browser profile to compare the leaderboard and chat. Wicket alerts use browser Web Push after sign-in. Allow notifications and use a browser with PushManager support. After one online visit the service worker caches the shell and local storage retains the last 400 deliveries. Use HTTPS outside localhost.
+
+## 4. Test and troubleshoot
+
+Run `npm test` from the project root. It runs `node --test test.mjs restart.test.mjs` with temporary databases and local ports. No running server is needed. To isolate the API and replay test run `node --test --test-name-pattern="API, access" test.mjs`.
+
+- **Port busy** ? Stop the earlier server or run `$env:PORT='3100'; npm.cmd start` in PowerShell and open http://127.0.0.1:3100.
+- **Missing modules** ? Check the Node version and dependency setup. If PowerShell blocks npm.ps1, use npm.cmd.
+- **Offline or timeout** ? Check loopback HTTP and WebSocket access. The API test's 20-second deadline includes server startup.
+- **Apple push warning** ? Configure VAPID_CONTACT for production. Local scoring works without Apple push.
 
 ## Configuration
 
@@ -51,9 +65,9 @@ The model can select only a server-authored fact or line. Invalid model output, 
 The load test uses 50 local sockets with three replayed events each and twelve live deliveries each. It does not measure hosted latency. At 100,000 fans, synchronous fan-out, socket buffers, full-history replay and database contention become bottlenecks. Use a single simulator writer, bounded replay pages, shared durable storage, Redis pub/sub across gateway instances with sequence gap repair, distributed rate limits and separate model workers. The default launch runs one instance. Monitor database growth and archive old rounds before sustained use.
 
 
-## Full application and optional services
+## Known limitations and optional services
 
-Use the Windows launcher for the actual application. The standalone HTML preview is separate and has no server access. The launcher checks for dependencies without automatically installing anything. The match uses the required demo simulator, not a sports data provider.
+The simulator generates deliveries locally. Loopback is accessible only from the host machine. Offline mode retains recent scores, but chat, questions and predictions require a connection.
 
 - Sign in to enable alerts and My predictions. The latter shows ten recent picks with settlement points. Admin accounts also see Simulate delivery. Signing out revokes the token.
 - Web Push keys are generated once in SQLite. Set VAPID_CONTACT to a real mailto address or public HTTPS contact URL for production. Apple's service rejects localhost contacts. Browser subscriptions remain active until disabled. A browser may deliver alerts after the tab closes. Voice questions need browser speech recognition and microphone permission.

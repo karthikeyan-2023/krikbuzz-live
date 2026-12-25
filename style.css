@@ -130,7 +130,7 @@ h1 {
   font-size: 52px;
   letter-spacing: -2px;
 }
-.hero span {
+.hero span:not(.ball) {
   color: #d6e2f0;
 }
 .teams {

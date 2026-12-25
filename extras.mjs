@@ -1,5 +1,4 @@
 ﻿import * as webpush from "web-push";
-import { createClient } from "redis";
 export async function extras(db, relay) {
   const env = process.env;
   db.exec(
@@ -19,6 +18,7 @@ export async function extras(db, relay) {
   );
   let bus;
   if (env.REDIS_URL) {
+    const { createClient } = await import("redis");
     bus = createClient({ url: env.REDIS_URL });
     bus.on("error", (e) => console.warn("Redis", e.message));
     await bus.connect();

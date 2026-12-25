@@ -2,7 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { deliver, points, next } from "./game.mjs";
+import { deliver, points, next, predictionWindow } from "./game.mjs";
+test("first wide locks the over and the final over opens the next innings", () => {
+  const first = deliver(null, "Wd");
+  assert.equal(predictionWindow(first).over, 2);
+  assert.equal(predictionWindow({...first,closed:true}).over, 2);
+  assert.deepEqual(predictionWindow({...first,over:20}), {round:1,innings:2,over:1});
+  assert.deepEqual(predictionWindow({...first,innings:2,end:true}), {round:2,innings:1,over:1});
+});
 test("wide, over rollover, chase and scoring", () => {
   let s = deliver(null, "Wd");
   assert.equal(s.balls, 0);
@@ -26,6 +33,9 @@ test(
       env: {
         ...process.env,
         PORT: "0",
+        HOST: "127.0.0.1",
+        REDIS_URL: "",
+        REPLICA: "0",
         DB: ":memory:",
         OPENAI_API_KEY: "",
         ADMIN_SECRET: "local-test",
@@ -83,7 +93,8 @@ test(
       /after/,
     );
     const b = (await api("matches")).matches[0],
-      pick = { ...next(b), bucket: "6-10" };
+      pick = { ...predictionWindow(b), bucket: "6-10" };
+    await api(match + "predictions", { ...pick, round:b.round, innings:b.innings, over:b.over }, token, 409);
     await api(match + "predictions", pick, token);
     await api(match + "predictions", pick, token, 409);
     const { balls } = await api(match + "balls?since=" + (b.seq - 3));

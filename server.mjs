@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { randomBytes, scrypt, timingSafeEqual, createHash } from "node:crypto";
 import { promisify } from "node:util";
 import { WebSocketServer } from "ws";
-import { next, deliver, buckets, points } from "./game.mjs";
+import { predictionWindow, deliver, buckets, points } from "./game.mjs";
 const env = process.env,
   db = new DatabaseSync(env.DB || "match.db");
 db.exec(`PRAGMA journal_mode=WAL;
@@ -136,6 +136,9 @@ function tick(seed = false) {
   }
   db.exec("BEGIN");
   sql("INSERT INTO balls VALUES(?,?)").run(b.seq, JSON.stringify(b));
+  if (b.end)
+    sql("DELETE FROM picks WHERE round=? AND innings=? AND over>? AND points IS NULL")
+      .run(b.round, b.innings, b.over);
   if (b.closed)
     for (const p of sql(
       "SELECT uid,bucket FROM picks WHERE round=? AND innings=? AND over=?",
@@ -349,7 +352,7 @@ const server = http.createServer(async (req, res) => {
       return reply(state);
     }
     if (route === "predictions") {
-      const { round, innings, over } = next(state);
+      const { round, innings, over } = predictionWindow(state);
       if (!buckets.includes(body.bucket)) return fail("Unknown bucket");
       if (
         body.innings !== innings ||
