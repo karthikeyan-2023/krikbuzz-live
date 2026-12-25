@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "redis": "^5.12.5",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "name": "krikbuzz-live",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs restart.test.mjs"
+  }
+}

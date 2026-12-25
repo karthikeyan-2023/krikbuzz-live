@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#10223e" />
+    <title>Krikbuzz Live • India v Australia</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><i></i>Krikbuzz <em>Live</em></strong
+        ><span id="connection">Connecting…</span
+        ><button id="account">Sign in</button>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <small>T20 INTERNATIONAL &nbsp; / &nbsp; DEMO</small>
+          <h1>India vs Australia</h1>
+        </div>
+        <button id="alerts">Wicket alerts</button>
+      </div>
+      <button id="admin" hidden>Simulate delivery</button>
+      <section class="hero">
+        <svg
+          viewBox="0 0 600 230"
+          preserveAspectRatio="xMaxYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="lights"
+              width="9"
+              height="9"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="4" cy="4" r="3" fill="#e0fcff" />
+            </pattern>
+            <pattern
+              id="seats"
+              width="12"
+              height="8"
+              patternUnits="userSpaceOnUse"
+            >
+              <path stroke="#739aba" stroke-width="3" d="M0 0h4m2 4h4" />
+            </pattern>
+            <g id="tower">
+              <path stroke="#6587a8" stroke-width="6" d="M0 0v165" />
+              <rect
+                x="-36"
+                y="-18"
+                width="72"
+                height="36"
+                fill="url(#lights)"
+              />
+            </g>
+          </defs>
+          <use href="#tower" transform="translate(475 55) rotate(13)" />
+          <use
+            href="#tower"
+            transform="translate(238 115) scale(.55) rotate(-10)"
+          />
+          <path d="M0 140 Q360 220 600 85V230H0" fill="#254363" />
+          <path d="M0 150 Q360 230 600 95V230H0" fill="url(#seats)" />
+          <path
+            d="M0 170 Q360 250 600 115"
+            stroke="#92b5c9"
+            stroke-width="6"
+            fill="none"
+          />
+          <path d="M0 224 Q390 196 600 222V230H0" fill="#87b994" />
+        </svg>
+        <div id="score">Waiting for the first delivery…</div>
+      </section>
+      <div class="grid">
+        <div>
+          <article id="predict"></article>
+          <details id="mine" hidden>
+            <summary>My predictions</summary>
+            <div></div>
+          </details>
+          <article>
+            <nav>
+              <button class="active">Commentary</button
+              ><button>Scorecard</button><button>Leaderboard</button>
+            </nav>
+            <div id="feed"></div>
+          </article>
+        </div>
+        <aside>
+          <article>
+            <h2><em>✦</em> Ask the match</h2>
+            <p id="answer" aria-live="polite">
+              Ask about the score, run rate or chase.
+            </p>
+            <form id="ask">
+              <input
+                aria-label="Question"
+                placeholder="What's the run rate?"
+                required
+                maxlength="250"
+              /><button title="Ask">↑</button>
+            </form>
+          </article>
+          <article>
+            <h2>Fan chat</h2>
+            <div id="chat"></div>
+            <form id="send">
+              <input
+                aria-label="Chat message"
+                required
+                maxlength="240"
+                placeholder="Join the conversation"
+              /><button title="Send">➤</button>
+            </form>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <dialog>
+      <form id="auth">
+        <button type="button" id="close" aria-label="Close">×</button>
+        <h2>Sign in</h2>
+        <input
+          name="name"
+          placeholder="Display name"
+          hidden
+          maxlength="30"
+        /><input name="email" type="email" placeholder="Email" required /><input
+          name="password"
+          type="password"
+          minlength="8"
+          placeholder="Password (8+ characters)"
+          required
+        />
+        <p id="error"></p>
+        <button id="submit">Sign in</button
+        ><button id="toggle" type="button">Create account</button>
+      </form>
+    </dialog>
+    <output hidden></output>
+  </body>
+</html>
